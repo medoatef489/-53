@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>الفصل الخامس: تأخر الكلام | اختبار الفهم العميق</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #1e293b;
+            transition: background 0.3s, color 0.2s;
+        }
+
+        body.dark {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+        }
+
+        body.dark .question-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        body.dark .option-btn {
+            background: rgba(51, 65, 85, 0.95);
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        body.dark .option-btn:hover:not(:disabled) {
+            background: #3b4e6e;
+        }
+
+        body.dark .progress-area,
+        body.dark .glass-header,
+        body.dark .report-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark .progress-bar-bg {
+            background-color: #334155;
+        }
+
+        body.dark .feedback {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        body.dark h1 {
+            background: linear-gradient(135deg, #b9e0ff, #7aa2f7);
+            -webkit-background-clip: text;
+        }
+
+        .dark-toggle {
+            background: rgba(0, 0, 0, 0.2);
+            border: none;
+            border-radius: 3rem;
+            padding: 0.6rem 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            backdrop-filter: blur(4px);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .dark-toggle:hover {
+            transform: scale(1.05);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Progress Area */
+        .progress-area {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1rem 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .progress-bar-bg {
+            flex: 2;
+            height: 12px;
+            background: #cbd5e1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2b6ef0, #3b82f6);
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .stats {
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.12);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Questions */
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .question-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            line-height: 1.45;
+            padding-right: 0.5rem;
+            border-right: 4px solid #3b82f6;
+        }
+
+        /* الخيارات بشكل عمودي مرتب */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            padding: 0.85rem 1.2rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: right;
+            transition: all 0.2s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* إضافة حرف لكل خيار */
+        .option-btn::before {
+            content: attr(data-letter);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2e8f0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+        }
+
+        body.dark .option-btn::before {
+            background: #475569;
+            color: white;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateX(-5px);
+            background: #eef2ff;
+            border-color: #3b82f6;
+        }
+
+        .option-btn.correct-highlight {
+            background: #22c55e;
+            border-color: #15803d;
+            color: white;
+        }
+
+        .option-btn.correct-highlight::before {
+            background: white;
+            color: #15803d;
+        }
+
+        .option-btn.wrong-highlight {
+            background: #ef4444;
+            border-color: #b91c1c;
+            color: white;
+            text-decoration: line-through;
+        }
+
+        .option-btn.wrong-highlight::before {
+            background: white;
+            color: #b91c1c;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .feedback {
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 1rem;
+            padding: 0.9rem;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            border-right: 4px solid #3b82f6;
+            line-height: 1.5;
+        }
+
+        .reset-btn {
+            background: #ff8c42;
+            border: none;
+            border-radius: 2rem;
+            padding: 0.75rem 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.2s;
+            font-family: inherit;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.03);
+            background: #ff7300;
+        }
+
+        .report-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .report-card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .report-card p {
+            margin: 0.6rem 0;
+            line-height: 1.5;
+        }
+
+        .celebration-toast {
+            position: fixed;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #1e293b;
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            font-size: 1.3rem;
+            z-index: 1000;
+            animation: floatPop 0.8s ease forwards;
+            pointer-events: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+
+        @keyframes floatPop {
+            0% { opacity: 0; transform: translate(-50%, 20px);}
+            20% { opacity: 1; transform: translate(-50%, -10px);}
+            80% { opacity: 1; transform: translate(-50%, -30px);}
+            100% { opacity: 0; transform: translate(-50%, -60px);}
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .question-text { font-size: 1rem; }
+            .option-btn { padding: 0.7rem 1rem; font-size: 0.85rem; }
+            .option-btn::before { width: 24px; height: 24px; font-size: 0.8rem; }
+            .celebration-toast { font-size: 1rem; white-space: nowrap; padding: 0.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="glass-header">
+        <h1>📘 الفصل الخامس: تأخر الكلام | اختبار الفهم والتطبيق</h1>
+        <button class="dark-toggle" id="darkModeToggle">🌙 الوضع الليلي</button>
+    </div>
+
+    <div id="chapterPanel">
+        <div class="progress-area">
+            <div class="progress-bar-bg">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="stats" id="statsText">0 / 30 تم الحل</div>
+        </div>
+
+        <div class="questions-grid" id="questionsContainer"></div>
+
+        <button class="reset-btn" id="resetQuiz">🔄 إعادة الاختبار بالكامل</button>
+
+        <div id="reportContainer"></div>
+    </div>
+</div>
+
+<script>
+    // 30 سؤالاً عميقاً عن تأخر الكلام - الفصل الخامس
+    const QUESTIONS = [
+        { text: "طفل عمره 3 سنوات ونصف، يفهم الأوامر البسيطة ويشير إلى حاجاته، لكنه لا يصدر إلا 5 كلمات فقط. أي من الآليات العصبية التالية تعتبر الأكثر ترجيحاً كأساس لهذا النمط؟", options: ["خلل في منطقة بروكا مع سلامة فيرنيك", "ضعف في الجسم الثفني", "خلل في الفص الجبهي", "تلف في العقد القاعدية"], correct: 0, explanation: "منطقة بروكا مسؤولة عن إنتاج الكلام. سلامة الفهم تشير إلى أن منطقة فيرنيك سليمة، مما يجعل خلل بروكا هو الأكثر احتمالاً." },
+        { text: "أي من العلامات التالية تعتبر مؤشراً خطراً حقيقياً لتأخر الكلام وليس مجرد تأخر بسيط في التطور النمطي؟", options: ["فقدان المهارات اللغوية التي كان يمتلكها الطفل سابقاً", "عدم استخدام كلمة 'بابا' في عمر 14 شهراً", "نطق أقل من 50 كلمة في عمر السنتين", "صعوبة نطق صوت الراء"], correct: 0, explanation: "فقدان المهارات (Regression) علامة تحذيرية تشير إلى احتمالية اضطراب طيف التوحد أو اضطرابات تنكسية عصبية." },
+        { text: "وفقاً لنظريات التفاعل الاجتماعي في اكتساب اللغة، أي الممارسات الأبوية التالية تحفز بشكل فعال الطفل متأخر الكلام؟", options: ["تصحيح نطق الطفل فوراً عند الخطأ", "طرح أسئلة مغلقة وإجباره على الإجابة", "الانتظار لمدة 10 ثوانٍ بعد محاولة الطفل ثم التوسيع اللغوي", "استخدام الأجهزة اللوحية لمدة ساعتين يومياً لتعليم الكلمات"], correct: 2, explanation: "الانتظار يمنح الطفل وقتاً للمعالجة، والتوسيع اللغوي (إعادة صياغة كلماته لجملة كاملة) يدعم النمو دون ضغط." },
+        { text: "طفل عمره 4 سنوات يتحدث بطلاقة لكنه يعاني من صعوبة شديدة في تسمية الأشياء (مثل: يشير إلى الكرسي لكنه لا يتذكر كلمة 'كرسي'). أي اضطراب لغوي يشبه هذه الصورة؟", options: ["حبسة التسمية (Anomic aphasia)", "البراكسيا اللفظية", "اضطراب المعالجة السمعية المركزية", "الحبسة التعبيرية"], correct: 0, explanation: "حبسة التسمية تتميز بصعوبة استحضار المفردات (Word-finding difficulty) مع سلامة النحو والطلاقة." },
+        { text: "ما هو الفرق الجوهري بين 'تأخر الكلام البسيط' و 'اضطراب اللغة التطوري' (DLD) من حيث الاستجابة للتدخل؟", options: ["التأخر البسيط يتحسن تلقائياً بعمر 5 سنوات، بينما DLD يحتاج تدخلاً مكثفاً", "DLD يتحسن فقط بالأدوية", "التأخر البسيط يؤثر على الفهم فقط", "لا فرق بينهما"], correct: 0, explanation: "التأخر البسيط غالباً ما يتموضع مع النمو، بينما اضطراب اللغة التطوري يستمر رغم التدخل المناسب إذا لم يتم تشخيصه مبكراً." },
+        { text: "أي نموذج تفسيري يربط بين التأخر اللغوي وضعف الذاكرة العاملة اللفظية والتخطيط الحركي؟", options: ["النموذج المعرفي العصبي", "النظرية السلوكية", "النموذج النفسي الاجتماعي", "النظرية اللسانية"], correct: 0, explanation: "النموذج المعرفي العصبي يدرس العلاقة بين الوظائف التنفيذية (كالذاكرة العاملة) والقدرات اللغوية." },
+        { text: "طفل لديه قدرة فائقة على فهم الإشارات غير اللفظية وتنفيذ الأوامر المعقدة، لكنه لا يتحدث إطلاقاً. أي تشخيص يجب استبعاده أولاً قبل التفكير في اضطراب لغوي؟", options: ["إعاقة سمعية عميقة ثنائية", "حبسة فيرنيك الاستقبالية", "الخرس الاختياري", "اضطراب بروكا"], correct: 0, explanation: "يجب استبعاد فقدان السمع أولاً عبر فحص السمع، لأنه سبب شائع وقابل للعلاج." },
+        { text: "أي من الاستراتيجيات التالية تتعارض مع المبادئ الحديثة لعلاج تأخر الكلام القائم على الدعم وليس الإجبار؟", options: ["تقليد أصوات الطفل لتشجيعه", "إعادة صياغة كلماته لجملة صحيحة", "الضغط على الطفل لينطق الكلمة بشكل صحيح قبل إعطائه الشيء الذي يريده", "استخدام الإشارات البصرية المصاحبة"], correct: 2, explanation: "إجبار الطفل على النطق الصحيح يسبب الإحباط والقلق، بينما الاستراتيجيات الأخرى داعمة وغير ضاغطة." },
+        { text: "أي من الحالات التالية تعتبر 'تأخر كلام ثانوي' ناتج عن اضطراب أساسي آخر؟", options: ["خلل الأداء الفموي الحركي (Dysarthria) بسبب الشلل الدماغي", "البراكسيا التطوري", "حبسة التطور", "اضطراب اللغة النوعي"], correct: 0, explanation: "عسر التلفظ (Dysarthria) ينتج عن إصابة عصبية حركية واضحة، بينما البقية اضطرابات أولية في اللغة." },
+        { text: "أي من العلامات المبكرة (قبل 18 شهراً) تشير بقوة إلى خطر تأخر الكلام حتى لو كان الطفل يصدر أصواتاً مناغاة؟", options: ["لا يصدر أي كلمة ذات معنى في عمر 15 شهراً", "لا يحبو في عمر 10 أشهر", "لا يبتسم اجتماعياً", "يرفض الأكل المهروس"], correct: 0, explanation: "غياب الكلمات الأولى بحلول 15 شهراً هو مؤشر رئيسي لتأخر الكلام، بغض النظر عن المناغاة." },
+        { text: "في التصوير الوظيفي للدماغ (fMRI) لدى أطفال يعانون من تأخر كلام وظيفي، أي اختلاف يُتوقع رؤيته مقارنة بأقرانهم الطبيعيين؟", options: ["انخفاض الاتصال الوظيفي بين منطقة بروكا وفيرنيك", "زيادة حجم البطينات الجانبية", "فرط نشاط في القشرة البصرية", "نقص المادة البيضاء في المخيخ"], correct: 0, explanation: "ضعف الاتصال بين منطقة إنتاج الكلام ومنطقة الفهم اللغوي هو اكتشاف شائع في اضطرابات اللغة التعبيرية." },
+        { text: "طفل لديه مخزون لغوي استقبالي ممتاز (يفهم كل ما يقال) لكن تعبيره ضعيف جداً. أي صعوبة معرفية تفسر هذه الفجوة؟", options: ["ضعف الذاكرة العاملة اللفظية (Verbal working memory)", "ضعف المعالجة البصرية", "ضعف الانتباه المشترك", "ضعف التحصيل الدراسي"], correct: 0, explanation: "الذاكرة العاملة اللفظية ضرورية لترتيب الكلمات وتكوين الجمل؛ ضعفها يؤثر على التعبير رغم سلامة الفهم." },
+        { text: "أي من التدخلات التالية يعتمد على مبادئ 'التعلم الضمني' (Implicit learning) لتحسين اللغة لدى الطفل غير الناطق؟", options: ["الألعاب الإيقاعية المتكررة والغناء دون تعليمات صريحة", "البطاقات التعليمية مع التكرار المكثف", "التصحيح المباشر لكل خطأ لفظي", "تدريبات الوعي الصوتي المنظمة"], correct: 0, explanation: "التعلم الضمني يحدث من خلال التعرض الغني والمتكرر في سياق طبيعي ولعب، دون وعي بالقواعد." },
+        { text: "ما الفرق التشخيصي الرئيسي بين 'البراكسيا اللفظية في الطفولة' (CAS) و 'عسر التلفظ' (Dysarthria)؟", options: ["CAS مشكلة تخطيط وبرمجة حركية، بينما Dysarthria مشكلة تنفيذ حركي بسبب ضعف عضلي", "CAS تؤثر على الفهم فقط", "Dysarthria تختفي مع النمو", "لا فرق بينهما"], correct: 0, explanation: "البراكسيا اضطراب في تسلسل الحركات اللازمة للكلام، أما عسر التلفظ فسببه شلل أو ضعف في عضلات الكلام." },
+        { text: "أي عامل بيئي يرتبط ارتباطاً إيجابياً قوياً بتحسن مآل تأخر الكلام عند التدخل المبكر؟", options: ["تعرض الطفل لنماذج لغوية غنية ومتنوعة وتفاعل نوعي", "الأسرة ذات الدخل المرتفع فقط", "وجود أخ أكبر بخمس سنوات", "الالتحاق بروضة أطفال مبكراً دون تدخل متخصص"], correct: 0, explanation: "جودة التفاعل اللغوي والنماذج الغنية هي أهم العوامل البيئية المنبئة بالتحسن، بغض النظر عن الوضع الاقتصادي." },
+        { text: "أي من الأعراض التالية، إذا رافق تأخر الكلام، يجعلنا نشك بقوة في وجود اضطراب طيف التوحد؟", options: ["عدم استخدام الإيماءات التعبيرية (مثل الإشارة والتلويح باليد)", "صعوبة نطق الأصوات المتتالية", "الثرثرة غير الواضحة بعد عمر سنتين", "تأخر المشي"], correct: 0, explanation: "ضعف التواصل غير اللفظي (غياب الإيماءات، ضعف التواصل البصري) هو أحد الركائز الأساسية للتوحد." },
+        { text: "مفهوم 'الفترة الحرجة' (Critical period) لاكتساب اللغة يعني أن:", options: ["هناك نافذة زمنية مثالية (عادة 2-5 سنوات) حيث يكون الدماغ في أقصى مرونة لاكتساب القواعد", "التدخل بعد سن 7 سنوات لا يفيد أبداً", "الطفل لا يستطيع تعلم أي لغة بعد البلوغ", "فقط اللغة الأم يمكن اكتسابها مبكراً"], correct: 0, explanation: "الفترة الحرجة تشير إلى أن الدماغ يكون أكثر قابلية لاكتساب البنى اللغوية في السنوات المبكرة." },
+        { text: "أي من الأدوات التقييمية تقيس بشكل رئيسي مهارات 'البراغماتية' (Pragmatics) لدى الطفل؟", options: ["تقييم قدرة الطفل على طلب المساعدة حسب السياق والمحافظة على المحادثة", "عدد المفردات الاستقبالية في اختبار تسمية الصور", "طول الجملة بالكلمات (MLU)", "معدل سرعة النطق"], correct: 0, explanation: "البراغماتية تعني استخدام اللغة اجتماعياً وبشكل مناسب؛ أي الاستخدام الوظيفي في السياقات المختلفة." },
+        { text: "طفل يستخدم جملاً من 3-4 كلمات لكنه لا يستطيع الإجابة عن سؤال 'ماذا تفعل إذا شعرت بالجوع؟'. أي جانب معرفي لغوي يعاني منه؟", options: ["التفكير المجرد والتسلسل المنطقي (التداولي الوظيفي)", "المفردات الاستقبالية", "الذاكرة السمعية الفورية", "الطلاقة"], correct: 0, explanation: "السؤال يتطلب حل مشكلة وتفكيراً استدلالياً (Reasoning) وليس مجرد لغة سطحية." },
+        { text: "أي من الاستراتيجيات يعتمد على مبدأ 'النمذجة والتوسيع' (Modeling & Expansion) في العلاج اللغوي؟", options: ["عندما يقول الطفل 'باب'، يرد المعلم: 'نعم، هذا باب كبير مفتوح'", "يقول المعلم: 'قل باب كبير'", "يتجاهل المعلم المحاولة ويطلب تكرار الكلمة", "يعطي جائزة عند نطق الكلمة"], correct: 0, explanation: "النمذجة والتوسيع تعني إعادة صياغة كلمة الطفل في جملة غنية دون تصحيح صريح." },
+        { text: "أي حالة طبية عصبية قد تترافق مع تأخر الكلام أو فقدانه المؤقت عند الأطفال؟", options: ["الصرع الرولاندي الحميد (Benign Rolandic Epilepsy)", "الحثل العضلي", "التصلب المتعدد", "مرض باركنسون"], correct: 0, explanation: "الصرع الرولاندي قد يسبب اضطرابات كلام عابرة أو تأخراً في النطق أثناء النوبات." },
+        { text: "ما هو العنصر الرئيسي الذي يميز 'الخرس الاختياري' (Selective Mutism) عن اضطرابات اللغة الأخرى؟", options: ["قدرة الطفل على الكلام بشكل طبيعي في بيئات آمنة (كالمنزل) لكنه لا يتحدث في المدرسة", "غياب تام للغة التعبيرية في كل البيئات", "وجود رنة أنفية", "فقدان المهارات اللغوية فجأة"], correct: 0, explanation: "الخرس الاختياري هو قلق موقفي؛ الطفل قادر لغوياً لكنه لا يتحدث في مواقف معينة." },
+        { text: "أي من الآليات يفسر التحسن الملحوظ في اللغة بعد زراعة القوقعة عند طفل أصم عميق؟", options: ["التغذية الراجعة السمعية تسمح بمراقبة الذات ومطابقة النطق للنماذج", "تحفيز العصب الدهليزي", "زيادة تدفق الدم لمنطقة فيرنيك", "تنشيط الخلايا العضلية"], correct: 0, explanation: "السماح بالسماح باستقبال الأصوات يمكن الطفل من مراقبة إنتاجه الصوتي وتعديله." },
+        { text: "طفل لديه حصيلة لغوية ضعيفة جداً لكنه ماهر في تكرار جمل طويلة (7 كلمات) دون فهم معناها. أي ظاهرة لغوية هذه؟", options: ["التقليد الصدوي (Echolalia)", "البراكسيا اللفظية", "التهتهة التطورية", "الثرثرة"], correct: 0, explanation: "الإيكولاليا هي تكرار الكلام دون فهم، شائعة في اضطرابات التواصل." },
+        { text: "ما الفرق بين 'المداواة اللغوية' و 'المداواة النطقية' في سياق تأخر الكلام؟", options: ["اللغوية تركز على المعنى والتركيب والنحو، والنطقية تركز على مخارج الأصوات واللفظ", "النطقية تعالج الفهم فقط", "اللغوية تستخدم أدوية", "لا فرق"], correct: 0, explanation: "العلاج اللغوي يعالج بناء الجمل والمفردات والفهم، بينما النطقي يعالج الأصوات واللفظ." },
+        { text: "أي نتيجة متوقعة عند استخدام 'لوحات التواصل بالصور' (PECS) مع طفل غير ناطق في عمر 4 سنوات؟", options: ["تقليل الإحباط وتحسين المبادرة التواصلية، وقد يحفز ظهور الكلام الصوتي", "تثبيط الكلام نهائياً", "زيادة السلوكيات النمطية", "لا تأثير يذكر"], correct: 0, explanation: "أنظمة التواصل المعزز تزيد الدافعية وتقلل الإحباط، وغالباً ما تحفز اللغة المنطوقة." },
+        { text: "أي من التالي يعد مؤشراً على وجود اضطراب صوتي شديد وليس مجرد تأخر بسيط في النطق؟", options: ["عدم القدرة على نطق أي صوت شفوي كـ /ب/ و /م/ في عمر 3 سنوات", "إبدال صوت /ك/ بـ /ت/ في عمر 3 سنوات", "حذف أواخر الكلمات في عمر سنتين", "صعوبة نطق المقاطع المتتالية"], correct: 0, explanation: "عدم القدرة على إنتاج أصوات شفوية أساسية يشير إلى اضطراب حركي فموي أو براكسيا، وليس تأخراً بسيطاً." },
+        { text: "من منظور التدخل المبكر، أي برنامج يعزز 'الوعي الصوتي' (Phonological awareness) لتقليل تأخر الكلام؟", options: ["ألعاب القوافي وتجزئة الكلمات إلى مقاطع صوتية", "تكرار الجمل الطويلة", "حفظ أسماء الحروف فقط", "الاستماع السلبي للقصص"], correct: 0, explanation: "الوعي الصوتي هو القدرة على التعامل مع وحدات الصوت، وألعاب القوافي والمقاطع أساسية لتطويره." },
+        { text: "أي مفهوم خاطئ شائع حول تأخر الكلام يجب تصحيحه عند الأهل بشدة؟", options: ["الطفل الذكي لا يمكن أن يعاني من تأخر في الكلام", "تأخر الكلام قد يكون بسبب كثرة التعرض للغات", "الأولاد يتأخرون عن البنات دائماً", "البيئة المفرطة التحفيز تسبب التأخر"], correct: 0, explanation: "الذكاء واللغة بعدان مختلفان؛ أطفال كثيرون ذوو تأخر لغوي يتمتعون بذكاء طبيعي أو فوق الطبيعي." }
+    ];
+
+    let answers = JSON.parse(localStorage.getItem("chapter5_answers")) || Array(QUESTIONS.length).fill(null);
+    let feedbacks = JSON.parse(localStorage.getItem("chapter5_feedbacks")) || Array(QUESTIONS.length).fill("");
+
+    function saveProgress() {
+        localStorage.setItem("chapter5_answers", JSON.stringify(answers));
+        localStorage.setItem("chapter5_feedbacks", JSON.stringify(feedbacks));
+        updateStats();
+    }
+
+    function updateStats() {
+        const solved = answers.filter(a => a !== null).length;
+        const percent = (solved / QUESTIONS.length) * 100;
+        document.getElementById("progressFill").style.width = percent + "%";
+        document.getElementById("statsText").innerText = `${solved} / ${QUESTIONS.length} تم الحل`;
+        if (solved === QUESTIONS.length) generateReport();
+        else document.getElementById("reportContainer").innerHTML = "";
+    }
+
+    function showCelebration() {
+        const toast = document.createElement("div");
+        toast.className = "celebration-toast";
+        toast.innerText = "🎉 إجابة صحيحة! ممتاز 🎉";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 900);
+    }
+
+    function handleAnswer(qIndex, optIndex) {
+        if (answers[qIndex] !== null) return;
+        const isCorrect = (optIndex === QUESTIONS[qIndex].correct);
+        answers[qIndex] = optIndex;
+        let feedbackHtml = `<div class="feedback">📘 ${QUESTIONS[qIndex].explanation}<br>`;
+        if (!isCorrect) {
+            const correctAns = QUESTIONS[qIndex].options[QUESTIONS[qIndex].correct];
+            feedbackHtml += `<span style="color:#f97316;">❌ الإجابة الصحيحة: ${correctAns}</span>`;
+        } else {
+            feedbackHtml += `<span style="color:#22c55e;">✅ إجابة صحيحة!</span>`;
+            showCelebration();
+        }
+        feedbackHtml += `</div>`;
+        feedbacks[qIndex] = feedbackHtml;
+        saveProgress();
+        renderQuestions();
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+        const letters = ["أ", "ب", "ج", "د"];
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const q = QUESTIONS[i];
+            const selected = answers[i];
+            const isLocked = (selected !== null);
+            let optionsHtml = "";
+            q.options.forEach((opt, optIdx) => {
+                let additionalClass = "";
+                if (isLocked) {
+                    if (optIdx === q.correct) additionalClass = "correct-highlight";
+                    else if (optIdx === selected && selected !== q.correct) additionalClass = "wrong-highlight";
+                }
+                optionsHtml += `<button class="option-btn ${additionalClass}" data-q="${i}" data-opt="${optIdx}" data-letter="${letters[optIdx]}" ${isLocked ? "disabled" : ""}>${opt}</button>`;
+            });
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.innerHTML = `
+                <div class="question-text">${i+1}. ${q.text}</div>
+                <div class="options">${optionsHtml}</div>
+                ${feedbacks[i] ? feedbacks[i] : ""}
+            `;
+            container.appendChild(card);
+        }
+        // ربط الأحداث
+        document.querySelectorAll(".option-btn:not(:disabled)").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const qIdx = parseInt(btn.dataset.q);
+                const optIdx = parseInt(btn.dataset.opt);
+                handleAnswer(qIdx, optIdx);
+            });
+        });
+    }
+
+    function generateReport() {
+        let correctCount = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            if (answers[i] !== null && answers[i] === QUESTIONS[i].correct) correctCount++;
+        }
+        const percentage = (correctCount / QUESTIONS.length) * 100;
+        let weakMsg = "", strongMsg = "", analysis = "", recommendation = "";
+        if (percentage >= 80) strongMsg = "ممتاز: فهم عميق للمفاهيم العصبية والتطبيقية.";
+        else if (percentage >= 60) strongMsg = "جيد، لكن بعض المفاهيم تحتاج تعزيزاً.";
+        else strongMsg = "ضعف في الأسس المعرفية لتأخر الكلام.";
+        
+        if (percentage < 60) weakMsg = "المفاهيم المتعلقة بالتشخيص التفريقي، الفروق بين البراكسيا وعسر التلفظ، وأسباب التأخر.";
+        else weakMsg = "لا توجد نقاط ضعف كبيرة، ولكن يُنصح بمراجعة الأسئلة الخاطئة.";
+        
+        analysis = percentage >= 80 ? "أداء عالٍ، يظهر قدرة على التحليل والربط بين الأعراض والآليات." : (percentage >= 60 ? "أداء مقبول، يحتاج إلى تعميق الفهم التطبيقي." : "أداء ضعيف، يُنصح بإعادة دراسة الفصل مع التركيز على الأمثلة السريرية.");
+        recommendation = percentage < 70 ? "راجع الفروق بين اضطرابات الكلام واللغة، وأسس التقييم العصبي، واستراتيجيات التدخل المبكر." : "حافظ على التميز وحاول تطبيق الأسئلة على حالات واقعية.";
+        
+        const reportHtml = `
+            <div class="report-card">
+                <h3>📊 التقرير الذكي - الفصل الخامس: تأخر الكلام</h3>
+                <p><strong>✅ الدرجة النهائية:</strong> ${correctCount} من ${QUESTIONS.length} (${percentage.toFixed(1)}%)</p>
+                <p><strong>🏆 نسبة النجاح:</strong> ${percentage >= 60 ? "ناجح ✔️" : "غير ناجح ❌"}</p>
+                <p><strong>💪 أقوى المحاور:</strong> ${strongMsg}</p>
+                <p><strong>⚠️ أضعف المحاور:</strong> ${weakMsg}</p>
+                <p><strong>📌 تحليل الأداء:</strong> ${analysis}</p>
+                <p><strong>📖 توصيات للمراجعة:</strong> ${recommendation}</p>
+                <button class="reset-btn" id="inlineReset" style="margin-top:1rem;">🔄 إعادة الاختبار</button>
+            </div>
+        `;
+        document.getElementById("reportContainer").innerHTML = reportHtml;
+        document.getElementById("inlineReset")?.addEventListener("click", () => resetQuiz());
+    }
+
+    function resetQuiz() {
+        answers = Array(QUESTIONS.length).fill(null);
+        feedbacks = Array(QUESTIONS.length).fill("");
+        saveProgress();
+        renderQuestions();
+        document.getElementById("reportContainer").innerHTML = "";
+    }
+
+    document.getElementById("resetQuiz").addEventListener("click", resetQuiz);
+    document.getElementById("darkModeToggle").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem("darkMode", document.body.classList.contains("dark"));
+    });
+    if (localStorage.getItem("darkMode") === "true") document.body.classList.add("dark");
+
+    renderQuestions();
+    updateStats();
+</script>
+</body>
+</html>
